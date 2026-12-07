@@ -1,0 +1,27 @@
+name: Bug report
+description: Something in the SDK behaves differently from what the docs or tests say.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The call you made, the result you got, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: A failing test is ideal. Otherwise a minimal snippet plus runtime (browser/Node version, bundler).
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: SDK commit or version
+  - type: markdown
+    attributes:
+      value: |
+        **Security issue?** Please don't file it here. See SECURITY.md.
+        Never paste secret keys, wallet signatures or real patient data into an issue.
