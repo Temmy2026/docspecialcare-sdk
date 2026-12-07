@@ -86,18 +86,26 @@ export async function read<T>(tx: Promise<AssembledTransaction<T>> | AssembledTr
 }
 
 /**
- * Signs and sends a state-changing call, waits for it, and returns its value.
- * Contract errors found in simulation are thrown before the wallet is asked to sign.
+ * Signs and sends a state-changing call, waits for it, and returns its value
+ * plus the transaction hash (for explorer links). Contract errors found in
+ * simulation are thrown before the wallet is asked to sign.
  */
-export async function submit<T>(tx: Promise<AssembledTransaction<T>> | AssembledTransaction<T>): Promise<Unwrapped<T>> {
+export async function submitTx<T>(
+  tx: Promise<AssembledTransaction<T>> | AssembledTransaction<T>,
+): Promise<{ result: Unwrapped<T>; hash: string | undefined }> {
   try {
     const assembled = await tx;
     unwrap(assembled.result, simulationError(assembled)); // fail fast on simulation errors
     const sent = await assembled.signAndSend();
-    return unwrap(sent.result as T);
+    return { result: unwrap(sent.result as T), hash: sent.sendTransactionResponse?.hash };
   } catch (e) {
     throw toCareError(e) ?? e;
   }
+}
+
+/** Like {@link submitTx}, returning only the value. */
+export async function submit<T>(tx: Promise<AssembledTransaction<T>> | AssembledTransaction<T>): Promise<Unwrapped<T>> {
+  return (await submitTx(tx)).result;
 }
 
 const asBytes = (v: Uint8Array | null | undefined): Uint8Array | null => (v ? new Uint8Array(v) : null);

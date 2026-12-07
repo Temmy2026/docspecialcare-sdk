@@ -45,7 +45,8 @@
     "test:watch": "vitest",
     "test:testnet": "TESTNET=1 vitest run test/testnet.test.ts",
     "bindings": "bash scripts/generate-bindings.sh",
-    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+    "prepublishOnly": "npm run typecheck && npm test && npm run build",
+    "prepare": "tsup"
   },
   "dependencies": {
     "@stellar/stellar-sdk": "^17.5.0",

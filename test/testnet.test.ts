@@ -17,6 +17,7 @@ import {
   RecordKind,
   Role,
   submit,
+  submitTx,
   syncShares,
   TESTNET,
 } from "../src/index.js";
@@ -89,10 +90,11 @@ describe.runIf(run)("testnet", () => {
 
       // booking escrows the fee; a second booking of the same slot is a typed error
       const slot = BigInt(Math.floor(Date.now() / 1000) + 3600);
-      const visit = await submit(
+      const { result: visit, hash: txHash } = await submitTx(
         patient.care.book_consultation({ patient: patient.address, provider: doctor.address, slot_start: slot, referral_id: null }),
       );
       expect(typeof visit).toBe("bigint");
+      expect(txHash).toMatch(/^[0-9a-f]{64}$/);
       const again = submit(
         patient.care.book_consultation({ patient: patient.address, provider: doctor.address, slot_start: slot, referral_id: null }),
       );

@@ -18,7 +18,7 @@ export {
   type Record as ChainRecord,
   type Referral,
 } from "./generated/types.js";
-export { careReader, createCareClient, read, submit, type CareClientOptions } from "./client.js";
+export { careReader, createCareClient, read, submit, submitTx, type CareClientOptions } from "./client.js";
 export { TESTNET, tokenById, type NetworkConfig, type TokenInfo } from "./network.js";
 export {
   CareContractError,
