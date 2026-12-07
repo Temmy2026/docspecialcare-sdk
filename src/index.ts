@@ -56,7 +56,7 @@ export {
   type WrappedKey,
 } from "./crypto/seal.js";
 export { openMessage, sealMessage, videoRoomName, type SealedMessage } from "./crypto/chat.js";
-export { fromBase64, fromHex, sha256, toBase64, toHex } from "./crypto/encoding.js";
+export { bytesEqual, fromBase64, fromHex, sha256, toBase64, toHex } from "./crypto/encoding.js";
 
 // records
 export {
