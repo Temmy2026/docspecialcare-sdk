@@ -1,5 +1,7 @@
 # @docspecialcare/sdk
 
+[![CI](https://github.com/docspecialcare/docspecialcare-sdk/actions/workflows/ci.yml/badge.svg)](https://github.com/docspecialcare/docspecialcare-sdk/actions/workflows/ci.yml) [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) [![Live demo](https://img.shields.io/badge/demo-testnet-0f766e.svg)](https://docspecialcare-web.vercel.app) [![Stellar Wave](https://img.shields.io/badge/Drips-Stellar%20Wave-6b21a8.svg)](https://www.drips.network/wave/stellar)
+
 TypeScript SDK for **DocSpecialCare** on Stellar. It provides:
 
 - a **typed client** for the DocSpecialCare Soroban contract, generated from its spec, with `submit` / `read` helpers that turn contract errors into typed `CareContractError`s;
@@ -134,6 +136,10 @@ npm run bindings         # WASM=path/to/docspecialcare.wasm to use another build
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Issues labelled `good first issue` are scoped for newcomers.
+
+## Roadmap
+
+See the [project roadmap](https://github.com/docspecialcare/.github/blob/main/ROADMAP.md) and the issues labelled `good first issue`.
 
 ## License
 
